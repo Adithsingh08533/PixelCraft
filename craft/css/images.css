@@ -1,0 +1,78 @@
+/* Testimonial avatar images */
+.testimonial-avatar {
+    position: relative;
+}
+
+.testimonial-avatar .avatar-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.testimonial-avatar .avatar-placeholder {
+    display: none; /* Hide placeholder when image is available */
+}
+
+/* Show placeholder when image fails to load */
+.testimonial-avatar .avatar-image[src=""], 
+.testimonial-avatar .avatar-image:not([src]) {
+    display: none;
+}
+
+.testimonial-avatar .avatar-image:not([src]) + .avatar-placeholder,
+.testimonial-avatar .avatar-image[src=""] + .avatar-placeholder,
+.testimonial-avatar .avatar-image.error + .avatar-placeholder {
+    display: flex;
+}
+
+/* Team member avatar images */
+.member-avatar {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.member-avatar .avatar-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto;
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+}
+
+.team-member:hover .member-avatar .avatar-image {
+    transform: scale(1.1);
+    box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+}
+
+.member-avatar .avatar-placeholder {
+    display: none; /* Hide placeholder when image is available */
+}
+
+/* Show placeholder when image fails to load */
+.member-avatar .avatar-image[src=""], 
+.member-avatar .avatar-image:not([src]) {
+    display: none;
+}
+
+.member-avatar .avatar-image:not([src]) + .avatar-placeholder,
+.member-avatar .avatar-image[src=""] + .avatar-placeholder,
+.member-avatar .avatar-image.error + .avatar-placeholder {
+    display: flex;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .testimonial-avatar .avatar-image {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .member-avatar .avatar-image {
+        width: 80px;
+        height: 80px;
+    }
+}
